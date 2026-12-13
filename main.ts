@@ -25,6 +25,9 @@ function readBountyNames(folder: string): string[] {
       throw new Error("every bounty name must be non-empty text");
     }
     const name = item.trim();
+    if (!name.startsWith("https://make.fun/bounty/")) {
+      throw new Error(`bounty name must be a make.fun bounty URL: ${name}`);
+    }
     if (names.includes(name)) throw new Error(`duplicate bounty: ${name}`);
     names.push(name);
   }
